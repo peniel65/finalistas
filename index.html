@@ -1,0 +1,1644 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festa de Finalistas 2026 - Escola Evangélica Peniel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --accent: #fd79a8;
+            --dark: #2d3436;
+            --light: #f8f9fa;
+            --gold: #fdcb6e;
+        }
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 35px 60px rgba(0,0,0,0.2);
+        }
+        
+        .countdown-box {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            min-width: 100px;
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.3);
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            color: white;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(108, 92, 231, 0.3);
+        }
+        
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(108, 92, 231, 0.4);
+            color: white;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+            border: none;
+            color: #2d3436;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            color: #2d3436;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .info-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .info-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .gallery-img {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .form-control-custom {
+            border-radius: 15px;
+            border: 2px solid #e0e0e0;
+            padding: 15px 20px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control-custom:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(108, 92, 231, 0.15);
+        }
+        
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-100px) rotate(180deg); }
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark) !important;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .modal-content {
+            border-radius: 25px;
+            border: none;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+        }
+        
+        .badge-custom {
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .badge-finalista {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+        }
+        
+        .badge-convidado {
+            background: linear-gradient(135deg, #e17055, #fdcb6e);
+            color: white;
+        }
+        
+        .badge-pago {
+            background: linear-gradient(135deg, #00b894, #55efc4);
+            color: white;
+        }
+        
+        .badge-nao-pago {
+            background: linear-gradient(135deg, #d63031, #ff7675);
+            color: white;
+        }
+        
+        .table-custom {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .table-custom thead {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .table-custom th {
+            font-weight: 600;
+            border: none;
+            padding: 20px;
+        }
+        
+        .table-custom td {
+            padding: 15px 20px;
+            vertical-align: middle;
+            border-color: #f0f0f0;
+        }
+        
+        /* CORREÇÃO: Painel Admin em página separada em vez de modal */
+        .admin-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            background: #f8f9fa;
+        }
+        
+        .admin-page.active {
+            display: flex;
+        }
+        
+        .panel-sidebar {
+            background: linear-gradient(180deg, var(--dark), #1a1a2e);
+            min-height: 100vh;
+            height: 100vh;
+            color: white;
+            padding: 30px 20px;
+            overflow-y: auto;
+            width: 280px;
+            flex-shrink: 0;
+        }
+        
+        .panel-sidebar .nav-link {
+            color: rgba(255,255,255,0.7) !important;
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .panel-sidebar .nav-link:hover, .panel-sidebar .nav-link.active {
+            background: rgba(255,255,255,0.1);
+            color: white !important;
+        }
+        
+        .admin-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            height: 100vh;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .stats-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .toast-container {
+            z-index: 99999;
+        }
+        
+        .custom-toast {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #000;
+        }
+        
+        .video-container iframe, .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateX(5px);
+        }
+        
+        .news-card.finalistas {
+            border-left-color: #00b894;
+        }
+        
+        .news-card.convidados {
+            border-left-color: #e17055;
+        }
+        
+        .login-box {
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        
+        .spinner-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+        }
+        
+        @media (max-width: 768px) {
+            .countdown-number { font-size: 1.8rem; }
+            .countdown-box { min-width: 70px; padding: 15px; }
+            .hero-section { min-height: auto; padding: 100px 0; }
+            .panel-sidebar { width: 100%; height: auto; min-height: auto; }
+            .admin-page.active { flex-direction: column; }
+            .admin-content { height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Shapes Background -->
+    <div class="floating-shapes" id="shapes"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-graduation-cap me-2"></i>Escola Evangélica Peniel</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#inscricao">Inscrição</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle btn btn-gradient text-white px-4 py-2 ms-2" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-2"></i>Acessar Painel
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg" style="border-radius: 20px;">
+                            <li><a class="dropdown-item py-3" href="#" onclick="showPanel('finalista')"><i class="fas fa-user-graduate me-2 text-success"></i>Painel do Finalista</a></li>
+                            <li><a class="dropdown-item py-3" href="#" onclick="showPanel('convidado')"><i class="fas fa-user-friends me-2 text-warning"></i>Painel do Convidado</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-3" href="#" onclick="showAdminLogin()"><i class="fas fa-shield-alt me-2 text-danger"></i>Administração</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section">
+        <div class="container position-relative z-1">
+            <div class="row align-items-center">
+                <div class="col-lg-7 text-center text-lg-start mb-5 mb-lg-0">
+                    <div class="glass-card p-5">
+                        <span class="badge badge-custom mb-3" style="background: linear-gradient(135deg, var(--primary), var(--accent)); color: white;">
+                            <i class="fas fa-calendar-alt me-2"></i>26 de Julho de 2026
+                        </span>
+                        <h1 class="display-3 fw-bold mb-3" style="color: var(--dark);">
+                            Festa de<br>
+                            <span style="background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                                Finalistas 2026
+                            </span>
+                        </h1>
+                        <p class="lead text-muted mb-4">
+                            Escola Evangélica Peniel<br>
+                            <i class="fas fa-map-marker-alt text-danger me-2"></i><span id="heroLocalText">Local a ser divulgado</span>
+                        </p>
+                        
+                        <div class="d-flex justify-content-center justify-content-lg-start gap-3 mb-4 flex-wrap">
+                            <div class="countdown-box">
+                                <span class="countdown-number" id="days">00</span>
+                                <span class="countdown-label">Dias</span>
+                            </div>
+                            <div class="countdown-box">
+                                <span class="countdown-number" id="hours">00</span>
+                                <span class="countdown-label">Horas</span>
+                            </div>
+                            <div class="countdown-box">
+                                <span class="countdown-number" id="minutes">00</span>
+                                <span class="countdown-label">Min</span>
+                            </div>
+                            <div class="countdown-box">
+                                <span class="countdown-number" id="seconds">00</span>
+                                <span class="countdown-label">Seg</span>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap">
+                            <a href="#inscricao" class="btn btn-gradient btn-lg">
+                                <i class="fas fa-ticket-alt me-2"></i>Inscrever-se Agora
+                            </a>
+                            <a href="#galeria" class="btn btn-outline-dark btn-lg rounded-pill px-4">
+                                <i class="fas fa-images me-2"></i>Ver Galeria
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="glass-card p-4 text-center">
+                        <img id="localImage" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&h=400&fit=crop" 
+                             class="img-fluid rounded-4 mb-3" alt="Local da Festa" style="max-height: 300px; object-fit: cover; width: 100%;">
+                        <h5 class="fw-bold mb-1"><i class="fas fa-map-marked-alt text-primary me-2"></i>Local do Evento</h5>
+                        <p class="text-muted mb-0" id="localText">Salão de Festas - Local em preparação</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Section -->
+    <section id="sobre" class="py-5" style="background: white;">
+        <div class="container py-5">
+            <div class="text-center">
+                <h2 class="section-title fw-bold">Sobre o Evento</h2>
+                <p class="text-muted mb-5">Tudo o que precisas saber sobre a nossa grande festa</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="info-card text-center">
+                        <div class="info-icon mx-auto">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Data Confirmada</h4>
+                        <p class="text-muted">26 de Julho de 2026. Marca na tua agenda e prepara-te para uma noite inesquecível de celebração e alegria.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card text-center">
+                        <div class="info-icon mx-auto">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Local Especial</h4>
+                        <p class="text-muted">Um espaço elegante e acolhedor preparado especialmente para receber os nossos finalistas e convidados.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card text-center">
+                        <div class="info-icon mx-auto">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Muita Diversão</h4>
+                        <p class="text-muted">Música, dança, comida e momentos especiais que ficarão para sempre na memória de todos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria Section -->
+    <section id="galeria" class="py-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+        <div class="container py-5">
+            <div class="text-center">
+                <h2 class="section-title fw-bold">Galeria do Local</h2>
+                <p class="text-muted mb-5">Conhece o espaço onde vai acontecer a magia</p>
+            </div>
+            
+            <div class="row g-4 mb-5" id="galleryContainer">
+                <div class="col-md-4">
+                    <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=400&h=300&fit=crop" class="gallery-img" alt="Festa 1">
+                </div>
+                <div class="col-md-4">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&h=300&fit=crop" class="gallery-img" alt="Festa 2">
+                </div>
+                <div class="col-md-4">
+                    <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=400&h=300&fit=crop" class="gallery-img" alt="Festa 3">
+                </div>
+            </div>
+
+            <div class="text-center">
+                <h3 class="fw-bold mb-4"><i class="fas fa-video text-danger me-2"></i>Vídeos do Local</h3>
+            </div>
+            <div class="row g-4" id="videosContainer">
+                <div class="col-md-6">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inscrição Section -->
+    <section id="inscricao" class="py-5" style="background: white;">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-card p-5">
+                        <div class="text-center mb-5">
+                            <h2 class="fw-bold section-title">Inscrição</h2>
+                            <p class="text-muted">Garante o teu lugar na festa do ano!</p>
+                        </div>
+                        <form id="inscricaoForm">
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Nome Completo</label>
+                                <input type="text" class="form-control form-control-custom" id="nomeInscrito" placeholder="Digita o teu nome completo" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Telefone <small class="text-muted">(Guiné-Bissau +245)</small></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-2" style="border-radius: 15px 0 0 15px; border-color: #e0e0e0; border-right: none;">
+                                        <img src="https://flagcdn.com/w40/gw.png" alt="GW" style="width: 24px; margin-right: 5px;">
+                                        +245
+                                    </span>
+                                    <input type="tel" class="form-control form-control-custom" id="telefoneInscrito" placeholder="955405368" style="border-radius: 0 15px 15px 0;" required>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Tipo de Participante</label>
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <div class="form-check p-0">
+                                            <input class="form-check-input d-none" type="radio" name="tipo" id="tipoFinalista" value="finalista" checked>
+                                            <label class="form-check-label w-100" for="tipoFinalista">
+                                                <div class="info-card text-center p-4 cursor-pointer" style="cursor: pointer;" onclick="document.getElementById('tipoFinalista').checked=true">
+                                                    <i class="fas fa-user-graduate fa-2x text-success mb-2"></i>
+                                                    <h6 class="fw-bold mb-0">Finalista</h6>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check p-0">
+                                            <input class="form-check-input d-none" type="radio" name="tipo" id="tipoConvidado" value="convidado">
+                                            <label class="form-check-label w-100" for="tipoConvidado">
+                                                <div class="info-card text-center p-4 cursor-pointer" style="cursor: pointer;" onclick="document.getElementById('tipoConvidado').checked=true">
+                                                    <i class="fas fa-user-friends fa-2x text-warning mb-2"></i>
+                                                    <h6 class="fw-bold mb-0">Convidado</h6>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-gradient w-100 btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Confirmar Inscrição
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="py-5" style="background: linear-gradient(135deg, #2d3436 0%, #1a1a2e 100%); color: white;">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold section-title" style="color: white;">Contacto</h2>
+                <p class="text-white-50">Dúvidas? Entra em contacto connosco!</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center h-100" style="background: rgba(255,255,255,0.1); color: white;">
+                        <i class="fas fa-phone-alt fa-3x mb-3" style="color: var(--gold);"></i>
+                        <h5 class="fw-bold">Telefone</h5>
+                        <p class="mb-1"><a href="tel:+245955405368" class="text-white text-decoration-none">+245 955 405 368</a></p>
+                        <p class="mb-0"><a href="tel:+245955904563" class="text-white text-decoration-none">+245 955 904 563</a></p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center h-100" style="background: rgba(255,255,255,0.1); color: white;">
+                        <i class="fab fa-whatsapp fa-3x mb-3" style="color: #25D366;"></i>
+                        <h5 class="fw-bold">WhatsApp</h5>
+                        <p class="mb-1"><a href="https://wa.me/245955405368" target="_blank" class="text-white text-decoration-none">+245 955 405 368</a></p>
+                        <p class="mb-0"><a href="https://wa.me/245955904563" target="_blank" class="text-white text-decoration-none">+245 955 904 563</a></p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center h-100" style="background: rgba(255,255,255,0.1); color: white;">
+                        <i class="fas fa-envelope fa-3x mb-3" style="color: #ff7675;"></i>
+                        <h5 class="fw-bold">Email</h5>
+                        <p class="mb-0"><a href="mailto:walkerallan279@gmail.com" class="text-white text-decoration-none">walkerallan279@gmail.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center" style="background: #1a1a2e; color: rgba(255,255,255,0.5);">
+        <div class="container">
+            <p class="mb-0">© 2026 Escola Evangélica Peniel - Festa de Finalistas. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAIS ==================== -->
+
+    <!-- Admin Login Modal -->
+    <div class="modal fade" id="adminLoginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-shield-alt me-2"></i>Painel Administrativo</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body p-5">
+                    <form id="adminLoginForm" onsubmit="return false;">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Senha de Administrador</label>
+                            <input type="password" class="form-control form-control-custom" id="adminPassword" placeholder="Digita a senha" required>
+                        </div>
+                        <button type="button" onclick="doAdminLogin()" class="btn btn-gradient w-100">
+                            <i class="fas fa-sign-in-alt me-2"></i>Entrar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Panel Modal (Finalista/Convidado) -->
+    <div class="modal fade" id="userPanelModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="userPanelTitle"><i class="fas fa-user-circle me-2"></i>Painel</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <!-- Login/Register Form -->
+                    <div id="userAuthSection" class="p-5">
+                        <div id="userRegisterForm">
+                            <h6 class="text-muted mb-4 text-center">Primeiro acesso? Regista-te abaixo</h6>
+                            <div class="mb-3">
+                                <label class="form-label">Nome</label>
+                                <input type="text" class="form-control form-control-custom" id="userRegNome" placeholder="Teu nome">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Senha</label>
+                                <input type="password" class="form-control form-control-custom" id="userRegSenha" placeholder="Cria uma senha">
+                            </div>
+                            <button onclick="registerUser()" class="btn btn-gradient w-100 mb-3">Registar</button>
+                            <p class="text-center text-muted mb-0">Já tens conta? <a href="#" onclick="toggleUserAuth()">Entrar</a></p>
+                        </div>
+                        <div id="userLoginForm" style="display:none;">
+                            <h6 class="text-muted mb-4 text-center">Bem-vindo de volta!</h6>
+                            <div class="mb-3">
+                                <label class="form-label">Senha</label>
+                                <input type="password" class="form-control form-control-custom" id="userLoginSenha" placeholder="Tua senha">
+                            </div>
+                            <button onclick="loginUser()" class="btn btn-gradient w-100 mb-3">Entrar</button>
+                            <p class="text-center text-muted mb-0">Primeira vez? <a href="#" onclick="toggleUserAuth()">Registar</a></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Dashboard -->
+                    <div id="userDashboard" style="display:none;">
+                        <div class="row g-0">
+                            <div class="col-md-4 bg-light p-4">
+                                <div class="text-center mb-4">
+                                    <div class="rounded-circle bg-gradient-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3" 
+                                         style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--accent)); font-size: 2rem;">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-0" id="userDashNome">Nome</h5>
+                                    <span class="badge badge-custom mt-2" id="userDashTipo">Tipo</span>
+                                </div>
+                                <div class="list-group list-group-flush rounded-3">
+                                    <button class="list-group-item list-group-item-action active" onclick="showDashTab('info')">
+                                        <i class="fas fa-info-circle me-2"></i>Informações
+                                    </button>
+                                    <button class="list-group-item list-group-item-action" onclick="showDashTab('pagamento')">
+                                        <i class="fas fa-money-bill-wave me-2"></i>Meu Pagamento
+                                    </button>
+                                </div>
+                                <button onclick="logoutUser()" class="btn btn-outline-danger w-100 mt-3 rounded-pill">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Sair
+                                </button>
+                            </div>
+                            <div class="col-md-8 p-4">
+                                <div id="dashTabInfo">
+                                    <h5 class="fw-bold mb-4"><i class="fas fa-bullhorn text-primary me-2"></i>Informações da Festa</h5>
+                                    <div id="userNewsList">
+                                        <p class="text-muted">Nenhuma informação disponível.</p>
+                                    </div>
+                                </div>
+                                <div id="dashTabPagamento" style="display:none;">
+                                    <h5 class="fw-bold mb-4"><i class="fas fa-money-check-alt text-primary me-2"></i>Estado do Pagamento</h5>
+                                    <div id="userPaymentStatus" class="text-center p-5">
+                                        <!-- Preenchido via JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAINEL ADMIN (PÁGINA SEPARADA) ==================== -->
+    <div id="adminPage" class="admin-page">
+        <!-- Sidebar -->
+        <div class="panel-sidebar">
+            <h4 class="fw-bold mb-4"><i class="fas fa-shield-alt me-2"></i>Admin</h4>
+            <nav class="nav flex-column">
+                <a class="nav-link active" onclick="showAdminTab('dashboard', this)">
+                    <i class="fas fa-home me-2"></i>Dashboard
+                </a>
+                <a class="nav-link" onclick="showAdminTab('inscritos', this)">
+                    <i class="fas fa-users me-2"></i>Inscritos
+                </a>
+                <a class="nav-link" onclick="showAdminTab('imagens', this)">
+                    <i class="fas fa-images me-2"></i>Galeria
+                </a>
+                <a class="nav-link" onclick="showAdminTab('informacoes', this)">
+                    <i class="fas fa-bullhorn me-2"></i>Informações
+                </a>
+                <a class="nav-link" onclick="showAdminTab('videos', this)">
+                    <i class="fas fa-video me-2"></i>Vídeos
+                </a>
+            </nav>
+            <div class="mt-auto pt-4">
+                <button onclick="logoutAdmin()" class="btn btn-outline-light w-100 rounded-pill">
+                    <i class="fas fa-sign-out-alt me-2"></i>Sair
+                </button>
+            </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="admin-content">
+            <!-- Dashboard -->
+            <div id="adminTabDashboard">
+                <h3 class="fw-bold mb-4">Dashboard</h3>
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="stats-card">
+                            <div class="stats-icon bg-primary bg-opacity-10 text-primary">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3 class="fw-bold mb-1" id="statTotal">0</h3>
+                            <p class="text-muted mb-0">Total Inscritos</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="stats-card">
+                            <div class="stats-icon bg-success bg-opacity-10 text-success">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h3 class="fw-bold mb-1" id="statFinalistas">0</h3>
+                            <p class="text-muted mb-0">Finalistas</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="stats-card">
+                            <div class="stats-icon bg-warning bg-opacity-10 text-warning">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <h3 class="fw-bold mb-1" id="statConvidados">0</h3>
+                            <p class="text-muted mb-0">Convidados</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="stats-card">
+                            <div class="stats-icon bg-info bg-opacity-10 text-info">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3 class="fw-bold mb-1" id="statPagos">0</h3>
+                            <p class="text-muted mb-0">Pagamentos</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-4">
+                    <h5 class="fw-bold mb-3">Configuração do Local</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Nome do Local</label>
+                            <input type="text" class="form-control" id="configLocal" placeholder="Nome do local da festa">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">URL da Imagem do Local</label>
+                            <input type="text" class="form-control" id="configImagem" placeholder="https://...">
+                        </div>
+                        <div class="col-12">
+                            <button onclick="saveConfig()" class="btn btn-gradient">
+                                <i class="fas fa-save me-2"></i>Salvar Configuração
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inscritos -->
+            <div id="adminTabInscritos" style="display:none;">
+                <h3 class="fw-bold mb-4">Gestão de Inscritos</h3>
+                <div class="table-responsive glass-card p-4">
+                    <table class="table table-custom table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Telefone</th>
+                                <th>Tipo</th>
+                                <th>Data</th>
+                                <th>Pagamento</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inscritosTableBody">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Imagens -->
+            <div id="adminTabImagens" style="display:none;">
+                <h3 class="fw-bold mb-4">Galeria de Imagens</h3>
+                <div class="glass-card p-4 mb-4">
+                    <h6 class="fw-bold mb-3">Adicionar Nova Imagem</h6>
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <input type="file" class="form-control" id="newImageFile" accept="image/*">
+                        </div>
+                        <div class="col-md-4">
+                            <button onclick="addImage()" class="btn btn-gradient w-100">
+                                <i class="fas fa-plus me-2"></i>Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4" id="adminGalleryList">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
+            <!-- Informações -->
+            <div id="adminTabInformacoes" style="display:none;">
+                <h3 class="fw-bold mb-4">Enviar Informações</h3>
+                <div class="glass-card p-4 mb-4">
+                    <div class="mb-3">
+                        <label class="form-label">Título</label>
+                        <input type="text" class="form-control" id="infoTitulo" placeholder="Título da informação">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Conteúdo</label>
+                        <textarea class="form-control" id="infoConteudo" rows="4" placeholder="Escreve a informação..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Destinatários</label>
+                        <select class="form-select" id="infoTipo">
+                            <option value="finalistas">Apenas Finalistas</option>
+                            <option value="convidados">Apenas Convidados</option>
+                            <option value="todos">Todos</option>
+                        </select>
+                    </div>
+                    <button onclick="addInformacao()" class="btn btn-gradient">
+                        <i class="fas fa-paper-plane me-2"></i>Publicar Informação
+                    </button>
+                </div>
+                <h5 class="fw-bold mb-3">Informações Publicadas</h5>
+                <div id="adminNewsList">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
+            <!-- Videos -->
+            <div id="adminTabVideos" style="display:none;">
+                <h3 class="fw-bold mb-4">Gestão de Vídeos</h3>
+                <div class="glass-card p-4 mb-4">
+                    <h6 class="fw-bold mb-3">Adicionar Vídeo (YouTube Embed URL)</h6>
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" id="newVideoUrl" placeholder="https://www.youtube.com/embed/...">
+                        </div>
+                        <div class="col-md-4">
+                            <button onclick="addVideo()" class="btn btn-gradient w-100">
+                                <i class="fas fa-plus me-2"></i>Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4" id="adminVideoList">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <!-- Spinner -->
+    <div class="spinner-overlay" id="spinner" style="display:none;">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;"></div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ==================== FIREBASE CONFIG ====================
+        const firebaseConfig = {
+            apiKey: "AIzaSyAIf1THHr7bXCM8QsY-ghqnz12EJpgLx7U",
+            authDomain: "festa-finalista.firebaseapp.com",
+            databaseURL: "https://festa-finalista-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "festa-finalista",
+            storageBucket: "festa-finalista.firebasestorage.app",
+            messagingSenderId: "13660882675",
+            appId: "1:13660882675:web:517967664a66ad66ce1986"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        // ==================== GLOBAL STATE ====================
+        let currentUser = null;
+        let currentUserType = null;
+        let userModalType = null;
+        let adminLoginModalInstance = null;
+
+        // ==================== COUNTDOWN ====================
+        function updateCountdown() {
+            const targetDate = new Date('2026-07-26T00:00:00').getTime();
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ==================== FLOATING SHAPES ====================
+        function createShapes() {
+            const container = document.getElementById('shapes');
+            const colors = ['#6c5ce7', '#fd79a8', '#fdcb6e', '#00b894'];
+            for (let i = 0; i < 15; i++) {
+                const shape = document.createElement('div');
+                shape.className = 'shape';
+                const size = Math.random() * 100 + 50;
+                shape.style.width = size + 'px';
+                shape.style.height = size + 'px';
+                shape.style.background = colors[Math.floor(Math.random() * colors.length)];
+                shape.style.left = Math.random() * 100 + '%';
+                shape.style.top = Math.random() * 100 + '%';
+                shape.style.animationDelay = Math.random() * 20 + 's';
+                shape.style.animationDuration = (Math.random() * 20 + 20) + 's';
+                container.appendChild(shape);
+            }
+        }
+        createShapes();
+
+        // ==================== TOAST ====================
+        function showToast(message, type = 'success') {
+            const container = document.querySelector('.toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast custom-toast align-items-center text-white bg-${type === 'success' ? 'success' : type === 'error' ? 'danger' : 'primary'} border-0`;
+            toast.setAttribute('role', 'alert');
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body fw-bold">${message}</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            container.appendChild(toast);
+            const bsToast = new bootstrap.Toast(toast, { delay: 4000 });
+            bsToast.show();
+            toast.addEventListener('hidden.bs.toast', () => toast.remove());
+        }
+
+        // ==================== INSCRIÇÃO ====================
+        document.getElementById('inscricaoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nome = document.getElementById('nomeInscrito').value.trim();
+            const telefone = document.getElementById('telefoneInscrito').value.trim();
+            const tipo = document.querySelector('input[name="tipo"]:checked').value;
+
+            if (!nome || !telefone) {
+                showToast('Preenche todos os campos!', 'error');
+                return;
+            }
+
+            showSpinner(true);
+            const novoInscrito = {
+                nome: nome,
+                telefone: '+245 ' + telefone,
+                tipo: tipo,
+                pago: false,
+                data: new Date().toISOString()
+            };
+
+            db.ref('inscritos').push(novoInscrito)
+                .then(() => {
+                    showToast('Inscrição realizada com sucesso!');
+                    document.getElementById('inscricaoForm').reset();
+                    showSpinner(false);
+                })
+                .catch(err => {
+                    showToast('Erro ao inscrever: ' + err.message, 'error');
+                    showSpinner(false);
+                });
+        });
+
+        // ==================== ADMIN LOGIN ====================
+        function showAdminLogin() {
+            const modalEl = document.getElementById('adminLoginModal');
+            adminLoginModalInstance = new bootstrap.Modal(modalEl);
+            adminLoginModalInstance.show();
+        }
+
+        function doAdminLogin() {
+            const senha = document.getElementById('adminPassword').value;
+            if (senha === 'finalistas54') {
+                // Fechar modal primeiro
+                if (adminLoginModalInstance) {
+                    adminLoginModalInstance.hide();
+                }
+                document.getElementById('adminPassword').value = '';
+                // Abrir painel admin após animação do modal fechar
+                setTimeout(() => {
+                    openAdminPanel();
+                }, 300);
+            } else {
+                showToast('Senha incorreta!', 'error');
+            }
+        }
+
+        // ==================== ADMIN PANEL (PÁGINA SEPARADA) ====================
+        function openAdminPanel() {
+            document.getElementById('adminPage').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            loadAdminDashboard();
+            loadInscritos();
+            loadAdminGallery();
+            loadAdminNews();
+            loadAdminVideos();
+        }
+
+        function showAdminTab(tab, el) {
+            document.querySelectorAll('#adminPage .panel-sidebar .nav-link').forEach(l => l.classList.remove('active'));
+            if (el) el.classList.add('active');
+            
+            ['dashboard', 'inscritos', 'imagens', 'informacoes', 'videos'].forEach(t => {
+                document.getElementById('adminTab' + t.charAt(0).toUpperCase() + t.slice(1)).style.display = 'none';
+            });
+            document.getElementById('adminTab' + tab.charAt(0).toUpperCase() + tab.slice(1)).style.display = 'block';
+        }
+
+        function logoutAdmin() {
+            document.getElementById('adminPage').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ==================== ADMIN DASHBOARD ====================
+        function loadAdminDashboard() {
+            db.ref('inscritos').on('value', snap => {
+                const data = snap.val() || {};
+                let total = 0, finalistas = 0, convidados = 0, pagos = 0;
+                Object.values(data).forEach(i => {
+                    total++;
+                    if (i.tipo === 'finalista') finalistas++;
+                    else convidados++;
+                    if (i.pago) pagos++;
+                });
+                document.getElementById('statTotal').textContent = total;
+                document.getElementById('statFinalistas').textContent = finalistas;
+                document.getElementById('statConvidados').textContent = convidados;
+                document.getElementById('statPagos').textContent = pagos;
+            });
+        }
+
+        // ==================== INSCRITOS TABLE ====================
+        function loadInscritos() {
+            db.ref('inscritos').on('value', snap => {
+                const tbody = document.getElementById('inscritosTableBody');
+                tbody.innerHTML = '';
+                const data = snap.val() || {};
+                Object.entries(data).forEach(([key, i]) => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="fw-bold">${i.nome}</td>
+                        <td>${i.telefone}</td>
+                        <td><span class="badge badge-${i.tipo === 'finalista' ? 'finalista' : 'convidado'}">${i.tipo === 'finalista' ? 'Finalista' : 'Convidado'}</span></td>
+                        <td>${new Date(i.data).toLocaleDateString('pt-PT')}</td>
+                        <td><span class="badge badge-${i.pago ? 'pago' : 'nao-pago'}">${i.pago ? 'Pago' : 'Não Pago'}</span></td>
+                        <td>
+                            <button onclick="togglePagamento('${key}', ${!i.pago})" class="btn btn-sm ${i.pago ? 'btn-outline-danger' : 'btn-success'} rounded-pill">
+                                <i class="fas ${i.pago ? 'fa-times' : 'fa-check'} me-1"></i>${i.pago ? 'Marcar Não Pago' : 'Marcar Pago'}
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            });
+        }
+
+        function togglePagamento(id, status) {
+            db.ref('inscritos/' + id + '/pago').set(status)
+                .then(() => showToast(status ? 'Marcado como pago!' : 'Marcado como não pago!'));
+        }
+
+        // ==================== IMAGENS ====================
+        function loadAdminGallery() {
+            db.ref('imagens').on('value', snap => {
+                const container = document.getElementById('adminGalleryList');
+                const publicContainer = document.getElementById('galleryContainer');
+                container.innerHTML = '';
+                publicContainer.innerHTML = '';
+                const data = snap.val() || {};
+                Object.entries(data).forEach(([key, img]) => {
+                    // Admin list
+                    const div = document.createElement('div');
+                    div.className = 'col-md-4';
+                    div.innerHTML = `
+                        <div class="position-relative">
+                            <img src="${img.url}" class="gallery-img mb-2" style="height: 150px;">
+                            <button onclick="deleteImage('${key}')" class="btn btn-danger btn-sm position-absolute top-0 end-0 m-2 rounded-circle">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                    
+                    // Public gallery
+                    const pubDiv = document.createElement('div');
+                    pubDiv.className = 'col-md-4';
+                    pubDiv.innerHTML = `<img src="${img.url}" class="gallery-img" alt="Galeria">`;
+                    publicContainer.appendChild(pubDiv);
+                });
+            });
+        }
+
+        function addImage() {
+            const file = document.getElementById('newImageFile').files[0];
+            if (!file) {
+                showToast('Seleciona uma imagem!', 'error');
+                return;
+            }
+            showSpinner(true);
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                db.ref('imagens').push({
+                    url: e.target.result,
+                    data: new Date().toISOString()
+                }).then(() => {
+                    showToast('Imagem adicionada!');
+                    document.getElementById('newImageFile').value = '';
+                    showSpinner(false);
+                });
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function deleteImage(key) {
+            if (confirm('Eliminar esta imagem?')) {
+                db.ref('imagens/' + key).remove().then(() => showToast('Imagem eliminada!'));
+            }
+        }
+
+        // ==================== VIDEOS ====================
+        function loadAdminVideos() {
+            db.ref('videos').on('value', snap => {
+                const adminContainer = document.getElementById('adminVideoList');
+                const publicContainer = document.getElementById('videosContainer');
+                adminContainer.innerHTML = '';
+                publicContainer.innerHTML = '';
+                const data = snap.val() || {};
+                Object.entries(data).forEach(([key, vid]) => {
+                    const adminDiv = document.createElement('div');
+                    adminDiv.className = 'col-md-6';
+                    adminDiv.innerHTML = `
+                        <div class="position-relative">
+                            <div class="video-container mb-2" style="padding-bottom: 40%;">
+                                <iframe src="${vid.url}" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <button onclick="deleteVideo('${key}')" class="btn btn-danger btn-sm rounded-pill">
+                                <i class="fas fa-trash me-1"></i>Eliminar
+                            </button>
+                        </div>
+                    `;
+                    adminContainer.appendChild(adminDiv);
+                    
+                    const pubDiv = document.createElement('div');
+                    pubDiv.className = 'col-md-6';
+                    pubDiv.innerHTML = `
+                        <div class="video-container">
+                            <iframe src="${vid.url}" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                    `;
+                    publicContainer.appendChild(pubDiv);
+                });
+            });
+        }
+
+        function addVideo() {
+            const url = document.getElementById('newVideoUrl').value.trim();
+            if (!url) {
+                showToast('Insere o URL do vídeo!', 'error');
+                return;
+            }
+            db.ref('videos').push({
+                url: url,
+                data: new Date().toISOString()
+            }).then(() => {
+                showToast('Vídeo adicionado!');
+                document.getElementById('newVideoUrl').value = '';
+            });
+        }
+
+        function deleteVideo(key) {
+            if (confirm('Eliminar este vídeo?')) {
+                db.ref('videos/' + key).remove().then(() => showToast('Vídeo eliminado!'));
+            }
+        }
+
+        // ==================== INFORMAÇÕES ====================
+        function loadAdminNews() {
+            db.ref('informacoes').on('value', snap => {
+                const container = document.getElementById('adminNewsList');
+                container.innerHTML = '';
+                const data = snap.val() || {};
+                Object.entries(data).forEach(([key, info]) => {
+                    const div = document.createElement('div');
+                    div.className = `news-card ${info.tipo}`;
+                    div.innerHTML = `
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="badge badge-${info.tipo === 'finalistas' ? 'finalista' : info.tipo === 'convidados' ? 'convidado' : 'primary'} mb-2">
+                                    ${info.tipo === 'finalistas' ? 'Finalistas' : info.tipo === 'convidados' ? 'Convidados' : 'Todos'}
+                                </span>
+                                <h6 class="fw-bold mb-1">${info.titulo}</h6>
+                                <p class="text-muted mb-0">${info.conteudo}</p>
+                                <small class="text-muted">${new Date(info.data).toLocaleString('pt-PT')}</small>
+                            </div>
+                            <button onclick="deleteInfo('${key}')" class="btn btn-outline-danger btn-sm rounded-circle">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            });
+        }
+
+        function addInformacao() {
+            const titulo = document.getElementById('infoTitulo').value.trim();
+            const conteudo = document.getElementById('infoConteudo').value.trim();
+            const tipo = document.getElementById('infoTipo').value;
+
+            if (!titulo || !conteudo) {
+                showToast('Preenche todos os campos!', 'error');
+                return;
+            }
+
+            db.ref('informacoes').push({
+                titulo: titulo,
+                conteudo: conteudo,
+                tipo: tipo,
+                data: new Date().toISOString()
+            }).then(() => {
+                showToast('Informação publicada!');
+                document.getElementById('infoTitulo').value = '';
+                document.getElementById('infoConteudo').value = '';
+            });
+        }
+
+        function deleteInfo(key) {
+            if (confirm('Eliminar esta informação?')) {
+                db.ref('informacoes/' + key).remove().then(() => showToast('Informação eliminada!'));
+            }
+        }
+
+        // ==================== CONFIG ====================
+        function saveConfig() {
+            const local = document.getElementById('configLocal').value.trim();
+            const imagem = document.getElementById('configImagem').value.trim();
+            
+            const updates = {};
+            if (local) updates['config/local'] = local;
+            if (imagem) updates['config/imagem'] = imagem;
+            
+            db.ref().update(updates).then(() => {
+                showToast('Configuração salva!');
+            });
+        }
+
+        db.ref('config').on('value', snap => {
+            const config = snap.val() || {};
+            if (config.local) {
+                document.getElementById('localText').textContent = config.local;
+                document.getElementById('heroLocalText').textContent = config.local;
+                document.getElementById('configLocal').value = config.local;
+            }
+            if (config.imagem) {
+                document.getElementById('localImage').src = config.imagem;
+                document.getElementById('configImagem').value = config.imagem;
+            }
+        });
+
+        // ==================== USER PANELS ====================
+        function showPanel(type) {
+            userModalType = type;
+            currentUserType = type;
+            document.getElementById('userPanelTitle').innerHTML = `<i class="fas fa-${type === 'finalista' ? 'user-graduate' : 'user-friends'} me-2"></i>Painel do ${type === 'finalista' ? 'Finalista' : 'Convidado'}`;
+            
+            const saved = localStorage.getItem('festa_user_' + type);
+            if (saved) {
+                const userData = JSON.parse(saved);
+                currentUser = userData;
+                showUserDashboard(userData);
+            } else {
+                document.getElementById('userAuthSection').style.display = 'block';
+                document.getElementById('userDashboard').style.display = 'none';
+                document.getElementById('userRegisterForm').style.display = 'block';
+                document.getElementById('userLoginForm').style.display = 'none';
+            }
+            
+            new bootstrap.Modal(document.getElementById('userPanelModal')).show();
+        }
+
+        function toggleUserAuth() {
+            const reg = document.getElementById('userRegisterForm');
+            const log = document.getElementById('userLoginForm');
+            if (reg.style.display === 'none') {
+                reg.style.display = 'block';
+                log.style.display = 'none';
+            } else {
+                reg.style.display = 'none';
+                log.style.display = 'block';
+            }
+        }
+
+        function registerUser() {
+            const nome = document.getElementById('userRegNome').value.trim();
+            const senha = document.getElementById('userRegSenha').value.trim();
+
+            if (!nome || !senha) {
+                showToast('Preenche todos os campos!', 'error');
+                return;
+            }
+
+            showSpinner(true);
+            db.ref('inscritos').orderByChild('nome').equalTo(nome).once('value')
+                .then(snap => {
+                    if (!snap.exists()) {
+                        showToast('Nome não encontrado nas inscrições. Inscreve-te primeiro!', 'error');
+                        showSpinner(false);
+                        return;
+                    }
+                    
+                    const inscritoKey = Object.keys(snap.val())[0];
+                    const inscritoData = Object.values(snap.val())[0];
+                    
+                    if (inscritoData.tipo !== currentUserType) {
+                        showToast(`Este nome está registado como ${inscritoData.tipo}, não como ${currentUserType}!`, 'error');
+                        showSpinner(false);
+                        return;
+                    }
+
+                    const userData = {
+                        nome: nome,
+                        senha: senha,
+                        inscritoKey: inscritoKey,
+                        tipo: currentUserType
+                    };
+
+                    db.ref((currentUserType === 'finalista' ? 'finalistas' : 'convidados') + '/' + inscritoKey).set(userData)
+                        .then(() => {
+                            localStorage.setItem('festa_user_' + currentUserType, JSON.stringify(userData));
+                            currentUser = userData;
+                            showToast('Registo realizado com sucesso!');
+                            showUserDashboard(userData);
+                            showSpinner(false);
+                        });
+                });
+        }
+
+        function loginUser() {
+            const senha = document.getElementById('userLoginSenha').value.trim();
+            if (!senha) {
+                showToast('Digita a tua senha!', 'error');
+                return;
+            }
+
+            showSpinner(true);
+            db.ref(currentUserType === 'finalista' ? 'finalistas' : 'convidados').once('value')
+                .then(snap => {
+                    const data = snap.val() || {};
+                    const found = Object.values(data).find(u => u.senha === senha && u.tipo === currentUserType);
+                    if (found) {
+                        localStorage.setItem('festa_user_' + currentUserType, JSON.stringify(found));
+                        currentUser = found;
+                        showToast('Bem-vindo de volta, ' + found.nome + '!');
+                        showUserDashboard(found);
+                    } else {
+                        showToast('Senha incorreta!', 'error');
+                    }
+                    showSpinner(false);
+                });
+        }
+
+        function showUserDashboard(userData) {
+            document.getElementById('userAuthSection').style.display = 'none';
+            document.getElementById('userDashboard').style.display = 'block';
+            document.getElementById('userDashNome').textContent = userData.nome;
+            document.getElementById('userDashTipo').textContent = userData.tipo === 'finalista' ? 'Finalista' : 'Convidado';
+            document.getElementById('userDashTipo').className = 'badge badge-custom mt-2 ' + (userData.tipo === 'finalista' ? 'badge-finalista' : 'badge-convidado');
+            
+            loadUserNews();
+            loadUserPayment();
+        }
+
+        function showDashTab(tab) {
+            document.getElementById('dashTabInfo').style.display = tab === 'info' ? 'block' : 'none';
+            document.getElementById('dashTabPagamento').style.display = tab === 'pagamento' ? 'block' : 'none';
+        }
+
+        function loadUserNews() {
+            db.ref('informacoes').on('value', snap => {
+                const container = document.getElementById('userNewsList');
+                container.innerHTML = '';
+                const data = snap.val() || {};
+                let hasNews = false;
+                
+                Object.entries(data).forEach(([key, info]) => {
+                    if (info.tipo === currentUserType || info.tipo === 'todos') {
+                        hasNews = true;
+                        const div = document.createElement('div');
+                        div.className = `news-card ${info.tipo === 'todos' ? '' : info.tipo}`;
+                        div.innerHTML = `
+                            <h6 class="fw-bold text-primary mb-2">${info.titulo}</h6>
+                            <p class="text-muted mb-2">${info.conteudo}</p>
+                            <small class="text-muted"><i class="far fa-clock me-1"></i>${new Date(info.data).toLocaleString('pt-PT')}</small>
+                        `;
+                        container.appendChild(div);
+                    }
+                });
+                
+                if (!hasNews) {
+                    container.innerHTML = '<p class="text-muted">Nenhuma informação disponível para ti de momento.</p>';
+                }
+            });
+        }
+
+        function loadUserPayment() {
+            if (!currentUser || !currentUser.inscritoKey) return;
+            
+            db.ref('inscritos/' + currentUser.inscritoKey).on('value', snap => {
+                const data = snap.val();
+                const container = document.getElementById('userPaymentStatus');
+                if (data && data.pago) {
+                    container.innerHTML = `
+                        <div class="text-success">
+                            <i class="fas fa-check-circle fa-5x mb-3"></i>
+                            <h4 class="fw-bold">Pagamento Confirmado!</h4>
+                            <p class="text-muted">O teu lugar na festa está garantido. <br>Aguardamos por ti no dia 26 de Julho de 2026!</p>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="text-warning">
+                            <i class="fas fa-clock fa-5x mb-3"></i>
+                            <h4 class="fw-bold">Pagamento Pendente</h4>
+                            <p class="text-muted">Ainda não confirmámos o teu pagamento.<br>Entra em contacto connosco para mais informações.</p>
+                            <a href="https://wa.me/245955405368" target="_blank" class="btn btn-success rounded-pill mt-2">
+                                <i class="fab fa-whatsapp me-2"></i>Falar no WhatsApp
+                            </a>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('festa_user_' + currentUserType);
+            currentUser = null;
+            document.getElementById('userAuthSection').style.display = 'block';
+            document.getElementById('userDashboard').style.display = 'none';
+            document.getElementById('userRegNome').value = '';
+            document.getElementById('userRegSenha').value = '';
+            document.getElementById('userLoginSenha').value = '';
+        }
+
+        // ==================== SPINNER ====================
+        function showSpinner(show) {
+            document.getElementById('spinner').style.display = show ? 'flex' : 'none';
+        }
+
+        // ==================== SMOOTH SCROLL ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
